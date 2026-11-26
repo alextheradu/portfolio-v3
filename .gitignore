@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # brainstorm mockups
 .superpowers/
+
+# misc
+REWRITE.md
