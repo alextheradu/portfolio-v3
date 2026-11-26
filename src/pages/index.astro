@@ -14,7 +14,7 @@ async function resolveCurrent(goal: (typeof rawGoals)[number]) {
       const count = Number(await res.text());
       if (Number.isFinite(count)) return count;
     } catch {
-      // fall through to fallback below
+
     }
     return goal.fallback ?? 0;
   }
@@ -42,15 +42,44 @@ const icon = (slug: string | null) => {
 
 const goalsYear = new Date().getFullYear();
 
+// a project only gets a picture tile if its screenshot actually exists in
+// public/ — otherwise it falls back to a text tile instead of a broken image
+const screenshots = import.meta.glob("/public/projects/*");
+const hasImage = (p: (typeof projects)[number]) =>
+  !!p.image && "/public" + p.image in screenshots;
+
+// tile shape per position in the projects grid (6 columns):
+// one big feature, two stacked beside it, two halves, then a small + a wide
+const shapes = ["big", "sm", "sm", "half", "half", "sm", "wide"];
+const shapeFor = (i: number) => shapes[i] ?? "sm";
+
+const expertise = [
+  {
+    title: "web development",
+    text: "full-stack with React, Next.js, Node.js, PostgreSQL, and some python.",
+  },
+  {
+    title: "robotics & frc",
+    text: "scouting apps and internal tools for FIRST robotics teams. ",
+  },
+  {
+    title: "3D modeling",
+    text: "custom parts in Fusion 360, printed through Bambu Studio (btw i have a p2s)",
+  },
+  {
+    title: "infrastructure",
+    text: "a home server running dokploy and traefik, docker containers, nginx proxies, PM2, and general system management.",
+  },
+];
+
+// tiles that sit side by side share one rail entry
 const sections = [
   { id: "about", label: "about" },
   { id: "hackclub", label: "hack club" },
-  { id: "expertise", label: "skills" },
   { id: "projects", label: "projects" },
-  { id: "gear", label: "gear" },
+  { id: "expertise", label: "skills & gear" },
+  { id: "goals", label: "goals & blog" },
   { id: "life", label: "photos" },
-  { id: "blog", label: "blog" },
-  { id: "goals", label: "goals" },
 ];
 ---
 
@@ -127,166 +156,211 @@ const sections = [
         </p>
       </section>
 
-      <section id="about">
-        <h2>about</h2>
-        <p>
-          junior at pascack hills high school, from nj. i lead infotech for frc
-          team 1676, interned in the shah lab at memorial sloan kettering on <a href="#datac-row">genomics pipelines</a>, and run hack club things on the side (<a
-            href="https://phhshack.club"
-            target="_blank"
-            rel="noopener">phhshack.club</a
-          >, <a
-            href="https://contd.hackclub.com"
-            target="_blank"
-            rel="noopener">cont.d</a
-          >). off the clock: fusion 360, 3d printing, music, and drone photos.
-        </p>
+      <div class="bento">
 
-        <ol class="timeline">
-          <li>
-            <span class="when">now</span>
-            <span class="body">
-              {profile.currently.map((c) => <span class="what">{c}</span>)}
-            </span>
-          </li>
-          {
-            profile.timeline.map((t) => (
-              <li>
-                <span class="when">{t.when}</span>
-                <span class="body">
-                  <span class="what">{t.what}</span>
-                  <span class="note">{t.note}</span>
-                </span>
-              </li>
-            ))
-          }
-        </ol>
-      </section>
+        <section class="tile w4" id="about">
+          <h2>about</h2>
+          <p>
+            junior at pascack hills high school, from nj. i lead infotech for frc
+            team 1676, interned in the shah lab at memorial sloan kettering on <a href="#datac-row">genomics pipelines</a>, and run hack club things on the side (<a
+              href="https://phhshack.club"
+              target="_blank"
+              rel="noopener">phhshack.club</a
+            >, <a
+              href="https://contd.hackclub.com"
+              target="_blank"
+              rel="noopener">cont.d</a
+            >). off the clock: fusion 360, 3d printing, music, and drone photos.
+          </p>
+        </section>
 
-      <section id="hackclub">
-        <h2>hack club</h2>
-        <p class="lead">
-          i founded my school's chapter and i run ysws ("you ship, we ship")
-          programs where teens build and ship real projects, then get something
-          in the mail.
-        </p>
-        <div class="hc-list">
-          {
-            profile.hackclub.map((h) => (
-              <a class="hc-row" href={h.href} target="_blank" rel="noopener">
-                <span class="hc-role">{h.role}</span>
-                <span class="hc-name">{h.name}</span>
-                <span class="hc-text">{h.text}</span>
-                <span class="hc-link">{h.label}<i class="arrow-ne" aria-hidden="true"></i></span>
-              </a>
-            ))
-          }
+        <div class="tile w2 now">
+          <h2>now</h2>
+          <ul>
+            {profile.currently.map((c) => <li>{c}</li>)}
+          </ul>
         </div>
-      </section>
 
-      <section id="expertise">
-        <h2>areas of expertise</h2>
-        <div class="expertise-list">
-          <div class="expertise-row">
-            <span class="num">01</span>
-            <h3>web development</h3>
-            <ScrollReveal
-              client:visible={{ rootMargin: "600px 0px" }}
-              baseOpacity={0.15}
-              text="full-stack with React, Next.js, Node.js, PostgreSQL, and some python."
-            />
-          </div>
-          <div class="expertise-row">
-            <span class="num">02</span>
-            <h3>robotics &amp; frc</h3>
-            <ScrollReveal
-              client:visible={{ rootMargin: "600px 0px" }}
-              baseOpacity={0.15}
-              text="scouting apps and internal tools for FIRST robotics teams. "
-            />
-          </div>
-          <div class="expertise-row">
-            <span class="num">03</span>
-            <h3>3D modeling</h3>
-            <ScrollReveal
-              client:visible={{ rootMargin: "600px 0px" }}
-              baseOpacity={0.15}
-              text="custom parts in Fusion 360, printed through Bambu Studio (btw i have a p2s)"
-            />
-          </div>
-          <div class="expertise-row">
-            <span class="num">04</span>
-            <h3>infrastructure</h3>
-            <ScrollReveal
-              client:visible={{ rootMargin: "600px 0px" }}
-              baseOpacity={0.15}
-              text="a home server running dokploy and traefik, docker containers, nginx proxies, PM2, and general system management."
-            />
-          </div>
+        <!-- ---------- timeline / hack club ---------- -->
+        <div class="tile w2">
+          <h2>timeline</h2>
+          <ol class="timeline">
+            {
+              profile.timeline.map((t) => (
+                <li>
+                  <span class="when">{t.when}</span>
+                  <span class="body">
+                    <span class="what">{t.what}</span>
+                    <span class="note">{t.note}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
         </div>
-      </section>
 
-      <section id="projects">
-        <h2>things i've built <span class="hint">click one</span></h2>
+        <section class="tile w4" id="hackclub">
+          <h2>hack club</h2>
+          <p class="lead">
+            i founded my school's chapter and i run ysws ("you ship, we ship")
+            programs where teens build and ship real projects, then get something
+            in the mail.
+          </p>
+          <div class="hc-list">
+            {
+              profile.hackclub.map((h) => (
+                <a class="hc-row" href={h.href} target="_blank" rel="noopener">
+                  <span class="hc-role">{h.role}</span>
+                  <span class="hc-main">
+                    <span class="hc-name">{h.name}</span>
+                    <span class="hc-text">{h.text}</span>
+                  </span>
+                  <span class="hc-link">{h.label}<i class="arrow-ne" aria-hidden="true"></i></span>
+                </a>
+              ))
+            }
+          </div>
+        </section>
 
-        <div class="project-list">
-          {
-            projects.map((p, i) => (
+        <!-- ---------- projects ---------- -->
+        <div class="band-head" id="projects">
+          <h2>things i've built <span class="hint">click one</span></h2>
+        </div>
+
+        {
+          projects.map((p, i) => {
+            const pic = hasImage(p);
+            return (
               <div
-                class="project-row"
+                class:list={["tile", "project-tile", shapeFor(i), { text: !pic }]}
                 id={p.id === "datac" ? "datac-row" : undefined}
                 data-project={p.id}
                 role="button"
                 tabindex="0"
                 aria-haspopup="dialog"
               >
-                <div class="project-head">
-                  <span class="index">{String(i + 1).padStart(2, "0")}</span>
-                  <h3>{p.title}</h3>
-                  <span class="open-hint" aria-hidden="true"><i class="arrow-ne"></i></span>
-                  <div class="tags">
-                    {p.tags.map((t) => (
-                      <span>{t}</span>
-                    ))}
+                {pic && <img src={p.image} alt="" loading="lazy" />}
+                <span class="index">{String(i + 1).padStart(2, "0")}</span>
+                {pic ? (
+                  <div class="cap">
+                    <h3>{p.title}</h3>
+                    <div class="tags">
+                      {p.tags.map((t) => (
+                        <span>{t}</span>
+                      ))}
+                    </div>
                   </div>
+                ) : (
+                  <div class="text-body">
+                    <h3>
+                      {p.title}
+                      <span class="open-hint" aria-hidden="true"><i class="arrow-ne" /></span>
+                    </h3>
+                    <p>{p.summary}</p>
+                    <div class="tags">
+                      {p.tags.map((t) => (
+                        <span>{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })
+        }
+
+        <!-- ---------- skills / gear ---------- -->
+        <section class="tile w3" id="expertise">
+          <h2>areas of expertise</h2>
+          <div class="expertise-list">
+            {
+              expertise.map((e, i) => (
+                <div class="expertise-row">
+                  <span class="num">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{e.title}</h3>
+                  <ScrollReveal
+                    client:visible={{ rootMargin: "600px 0px" }}
+                    baseOpacity={0.15}
+                    text={e.text}
+                  />
                 </div>
-                <ScrollReveal
-                  client:visible={{ rootMargin: "600px 0px" }}
-                  baseOpacity={0.15}
-                  text={p.summary}
-                />
-              </div>
-            ))
-          }
-        </div>
-      </section>
+              ))
+            }
+          </div>
+        </section>
 
-      <section id="gear">
-        <h2>tools &amp; gear</h2>
-        <div class="gear-list">
-          {
-            profile.gear.map((g) => (
-              <div class="gear-row">
-                <span class="gear-name">{g.name}</span>
-                <ul class="gear-items">
-                  {g.items.map(([label, slug, href]) => (
-                    <li>
-                      <a href={href} target="_blank" rel="noopener">
-                        <Fragment set:html={icon(slug)} />
-                        {label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          }
-        </div>
-        <p class="homeserver">{profile.homeserver}</p>
-      </section>
+        <section class="tile w3" id="gear">
+          <h2>tools &amp; gear</h2>
+          <div class="gear-list">
+            {
+              profile.gear.map((g) => (
+                <div class="gear-row">
+                  <span class="gear-name">{g.name}</span>
+                  <ul class="gear-items">
+                    {g.items.map(([label, slug, href]) => (
+                      <li>
+                        <a href={href} target="_blank" rel="noopener">
+                          <Fragment set:html={icon(slug)} />
+                          {label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+          <p class="homeserver">{profile.homeserver}</p>
+        </section>
 
-      <section id="life">
-        <h2>photos</h2>
+        <!-- ---------- goals / blog ---------- -->
+        <section class="tile w3" id="goals">
+          <div class="section-head">
+            <h2>personal goals</h2>
+            <span class="year">{goalsYear}</span>
+          </div>
+          <div class="goal-list">
+            {
+              goals.map((goal) => (
+                <div class="goal-row">
+                  <div class="goal-head">
+                    <h3>{goal.label}</h3>
+                    <span class="count">
+                      <span class="count-num" data-to={goal.current}>
+                        {goal.current}
+                      </span>
+                      {goal.suffix}
+                    </span>
+                  </div>
+                  <div class="goal-bar">
+                    <div
+                      class="goal-bar-fill"
+                      data-percent={goal.percent}
+                      style={{ width: `${goal.percent}%` }}
+                    />
+                  </div>
+                  <p class="goal-caption">{goal.percent}% complete</p>
+                </div>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="tile w3" id="blog">
+          <div class="section-head">
+            <h2>blog</h2>
+            <span class="year">latest</span>
+          </div>
+          <div class="project-list" id="blog-list" aria-live="polite">
+            <p class="blog-empty">loading…</p>
+          </div>
+          <a class="blog-all" href="/blog">all posts<i class="arrow-ne" aria-hidden="true"></i></a>
+        </section>
+
+        <!-- ---------- photos ---------- -->
+        <div class="band-head" id="life">
+          <h2>photos</h2>
+        </div>
         <div class="life-grid">
           {
             profile.life.map((l, i) => (
@@ -297,55 +371,12 @@ const sections = [
             ))
           }
         </div>
-      </section>
-
-      <section id="blog">
-        <div class="section-head">
-          <h2>blog</h2>
-          <span class="year">latest</span>
-        </div>
-        <div class="project-list" id="blog-list" aria-live="polite">
-          <p class="blog-empty">loading…</p>
-        </div>
-        <a class="blog-all" href="/blog">all posts<i class="arrow-ne" aria-hidden="true"></i></a>
-      </section>
-
-      <section id="goals">
-        <div class="section-head">
-          <h2>personal goals</h2>
-          <span class="year">{goalsYear}</span>
-        </div>
-        <div class="goal-list">
-          {
-            goals.map((goal) => (
-              <div class="goal-row">
-                <div class="goal-head">
-                  <h3>{goal.label}</h3>
-                  <span class="count">
-                    <span class="count-num" data-to={goal.current}>
-                      {goal.current}
-                    </span>
-                    {goal.suffix}
-                  </span>
-                </div>
-                <div class="goal-bar">
-                  <div
-                    class="goal-bar-fill"
-                    data-percent={goal.percent}
-                    style={{ width: `${goal.percent}%` }}
-                  />
-                </div>
-                <p class="goal-caption">{goal.percent}% complete</p>
-              </div>
-            ))
-          }
-        </div>
-      </section>
+      </div>
     </main>
 
     <footer>
       <p>
-        reach me on <a
+        see my code on <a
           href="https://github.com/alextheradu"
           target="_blank"
           rel="noopener">github</a

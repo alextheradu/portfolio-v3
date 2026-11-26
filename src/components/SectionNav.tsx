@@ -10,7 +10,16 @@ export default function SectionNav({ sections }: { sections: Section[] }) {
 
   useEffect(() => {
     const update = () => {
-      const line = window.innerHeight * 0.35;
+      // normally a section counts as "current" once its top passes a line
+      // 35% down the viewport. the last sections are too short to ever get
+      // there — the page runs out of scroll first — so over the final stretch
+      // the line slides down toward the bottom edge, in step with how little
+      // scroll is left. the highlight then moves on as you scroll, instead of
+      // jumping only once the page has fully settled at the bottom.
+      const vh = window.innerHeight;
+      const remaining =
+        document.documentElement.scrollHeight - vh - window.scrollY;
+      const line = vh * 0.35 + Math.max(0, vh * 0.65 - remaining);
       let idx: number | null = null;
       sections.forEach((s, i) => {
         const el = document.getElementById(s.id);

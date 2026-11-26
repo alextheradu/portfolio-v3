@@ -16,7 +16,7 @@
   border: 0;
   font: inherit;
   font-size: 0.9rem;
-  color: #6d7378;
+  color: #a0a0a0;
   cursor: pointer;
   transition: color 0.2s ease;
 }
@@ -24,7 +24,7 @@
 .line-sidebar__marker {
   width: 14px;
   height: 1px;
-  background: #444a4f;
+  background: #494949;
   transition:
     width 0.25s ease,
     background-color 0.2s ease;
@@ -37,21 +37,21 @@
 }
 
 .line-sidebar__item:hover {
-  color: #f0f1f2;
+  color: #f1f1f1;
 }
 
 .line-sidebar__item:hover .line-sidebar__marker {
   width: 24px;
-  background: #9aa1a8;
+  background: #a0a0a0;
 }
 
 .line-sidebar__item[aria-current="true"] {
-  color: #4fb868;
+  color: var(--accent);
 }
 
 .line-sidebar__item[aria-current="true"] .line-sidebar__marker {
   width: 32px;
-  background: #4fb868;
+  background: var(--accent);
 }
 
 .line-sidebar__item:focus-visible {

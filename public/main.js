@@ -58,15 +58,8 @@
       ".hero h1",
       ".role",
       ".hero p:not(.eyebrow):not(.role)",
-      "#about h2",
-      "#about p",
-      ".timeline li",
-      "#expertise h2",
-      ".expertise-row",
-      "#projects h2",
-      ".project-row",
-      "#goals h2",
-      ".goal-row",
+      ".tile",
+      ".band-head",
       "footer p",
     ],
     { force3D: true }
@@ -111,15 +104,12 @@
     );
   };
 
-  revealOnEnter("#about h2", {});
-  revealOnEnter("#about p", { y: 10 });
-  revealOnEnter("#expertise h2", {});
-  revealOnEnter("#projects h2", {});
-  revealOnEnter("#goals h2", {});
+  revealOnEnter("#projects", {});
+  revealOnEnter("#life", {});
   revealOnEnter("footer p", {});
 
-  // rows: pre-hide up front (so nothing flashes before its batch enters),
-  // then cascade each batch of rows in together as they cross the trigger
+  // tiles: pre-hide up front (so nothing flashes before its batch enters),
+  // then cascade each batch of tiles in together as they cross the trigger
   var revealRows = function (selector) {
     gsap.set(selector, { opacity: 0, y: 14 });
     ScrollTrigger.batch(selector, {
@@ -137,8 +127,5 @@
     });
   };
 
-  revealRows(".timeline li");
-  revealRows(".expertise-row");
-  revealRows(".project-row");
-  revealRows(".goal-row");
+  revealRows(".tile");
 })();
