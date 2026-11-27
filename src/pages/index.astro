@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import ScrollReveal from "../components/ScrollReveal";
 import SectionNav from "../components/SectionNav";
+import ProjectTile from "../components/ProjectTile.astro";
 import * as si from "simple-icons";
 import rawGoals from "../data/goals.json";
 import projects from "../data/projects.json";
@@ -14,7 +15,7 @@ async function resolveCurrent(goal: (typeof rawGoals)[number]) {
       const count = Number(await res.text());
       if (Number.isFinite(count)) return count;
     } catch {
-
+      // if Quizzr's down while building, just use the saved count
     }
     return goal.fallback ?? 0;
   }
@@ -42,15 +43,14 @@ const icon = (slug: string | null) => {
 
 const goalsYear = new Date().getFullYear();
 
-// a project only gets a picture tile if its screenshot actually exists in
-// public/ — otherwise it falls back to a text tile instead of a broken image
+// no screenshot? just show the text tile
 const screenshots = import.meta.glob("/public/projects/*");
 const hasImage = (p: (typeof projects)[number]) =>
   !!p.image && "/public" + p.image in screenshots;
 
-// tile shape per position in the projects grid (6 columns):
-// one big feature, two stacked beside it, two halves, then a small + a wide
-const shapes = ["big", "sm", "sm", "half", "half", "sm", "wide"];
+// moving projects around can change their tile sizes
+// 01 big + 02/03 stacked, then 04/05 stacked + 06 big (mirrored), then 07 as a strip
+const shapes = ["big", "sm", "sm", "stack", "stack", "flip", "strip"];
 const shapeFor = (i: number) => shapes[i] ?? "sm";
 
 const expertise = [
@@ -72,7 +72,7 @@ const expertise = [
   },
 ];
 
-// tiles that sit side by side share one rail entry
+// skills + gear share a sidebar link, same for goals + blog
 const sections = [
   { id: "about", label: "about" },
   { id: "hackclub", label: "hack club" },
@@ -136,11 +136,10 @@ const sections = [
         >
       </nav>
     </header>
-
-    <!-- left rail: ReactBits line-sidebar section nav (wide screens only) -->
+<!-- 
     <aside class="rail">
       <SectionNav client:load sections={sections} />
-    </aside>
+    </aside> -->
 
     <main>
       <section class="hero" id="top">
@@ -151,8 +150,7 @@ const sections = [
         </p>
         <p>
           i build pipelines, robots, and scouting apps, like curator, my frc team's scouting app, and more! i also run
-          ysws programs at hack club, where teens ship real projects and get
-          prizes in the mail.
+          ysws programs at hack club, where teens ship cool projects and get grants for ai, domains, hosting, and more!
         </p>
       </section>
 
@@ -181,7 +179,6 @@ const sections = [
           </ul>
         </div>
 
-        <!-- ---------- timeline / hack club ---------- -->
         <div class="tile w2">
           <h2>timeline</h2>
           <ol class="timeline">
@@ -203,8 +200,7 @@ const sections = [
           <h2>hack club</h2>
           <p class="lead">
             i founded my school's chapter and i run ysws ("you ship, we ship")
-            programs where teens build and ship real projects, then get something
-            in the mail.
+            programs where teens build and ship ship cool projects and get grants for ai, domains, hosting, and more!
           </p>
           <div class="hc-list">
             {
@@ -222,61 +218,30 @@ const sections = [
           </div>
         </section>
 
-        <!-- ---------- projects ---------- -->
         <div class="band-head" id="projects">
           <h2>things i've built <span class="hint">click one</span></h2>
         </div>
 
-        {
-          projects.map((p, i) => {
-            const pic = hasImage(p);
-            return (
-              <div
-                class:list={["tile", "project-tile", shapeFor(i), { text: !pic }]}
-                id={p.id === "datac" ? "datac-row" : undefined}
-                data-project={p.id}
-                role="button"
-                tabindex="0"
-                aria-haspopup="dialog"
-              >
-                {pic && <img src={p.image} alt="" loading="lazy" />}
-                <span class="index">{String(i + 1).padStart(2, "0")}</span>
-                {pic ? (
-                  <div class="cap">
-                    <h3>{p.title}</h3>
-                    <div class="tags">
-                      {p.tags.map((t) => (
-                        <span>{t}</span>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <div class="text-body">
-                    <h3>
-                      {p.title}
-                      <span class="open-hint" aria-hidden="true"><i class="arrow-ne" /></span>
-                    </h3>
-                    <p>{p.summary}</p>
-                    <div class="tags">
-                      {p.tags.map((t) => (
-                        <span>{t}</span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            );
-          })
-        }
+        {projects.slice(0, 3).map((p, i) => (
+          <ProjectTile p={p} i={i} shape={shapeFor(i)} pic={hasImage(p)} />
+        ))}
+        <div class="project-mirror">
+          {projects.slice(3, 6).map((p, j) => (
+            <ProjectTile p={p} i={j + 3} shape={shapeFor(j + 3)} pic={hasImage(p)} />
+          ))}
+        </div>
+        {projects.slice(6).map((p, j) => (
+          <ProjectTile p={p} i={j + 6} shape={shapeFor(j + 6)} pic={hasImage(p)} />
+        ))}
 
-        <!-- ---------- skills / gear ---------- -->
-        <section class="tile w3" id="expertise">
+        <!-- zigzag: wide + narrow, then narrow + wide (mirrors the project block).
+             short tiles share a row, tall tiles share a row -->
+        <section class="tile w4" id="expertise">
           <h2>areas of expertise</h2>
-          <div class="expertise-list">
+          <div class="expertise-grid">
             {
-              expertise.map((e, i) => (
-                <div class="expertise-row">
-                  <span class="num">{String(i + 1).padStart(2, "0")}</span>
+              expertise.map((e) => (
+                <div class="expertise-cell">
                   <h3>{e.title}</h3>
                   <ScrollReveal
                     client:visible={{ rootMargin: "600px 0px" }}
@@ -289,32 +254,18 @@ const sections = [
           </div>
         </section>
 
-        <section class="tile w3" id="gear">
-          <h2>tools &amp; gear</h2>
-          <div class="gear-list">
-            {
-              profile.gear.map((g) => (
-                <div class="gear-row">
-                  <span class="gear-name">{g.name}</span>
-                  <ul class="gear-items">
-                    {g.items.map(([label, slug, href]) => (
-                      <li>
-                        <a href={href} target="_blank" rel="noopener">
-                          <Fragment set:html={icon(slug)} />
-                          {label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))
-            }
+        <section class="tile w2" id="blog">
+          <div class="section-head">
+            <h2>blog</h2>
+            <span class="year">latest</span>
           </div>
-          <p class="homeserver">{profile.homeserver}</p>
+          <div class="project-list" id="blog-list" aria-live="polite">
+            <p class="blog-empty">loading…</p>
+          </div>
+          <a class="blog-all" href="/blog">all posts<i class="arrow-ne" aria-hidden="true"></i></a>
         </section>
 
-        <!-- ---------- goals / blog ---------- -->
-        <section class="tile w3" id="goals">
+        <section class="tile w2" id="goals">
           <div class="section-head">
             <h2>personal goals</h2>
             <span class="year">{goalsYear}</span>
@@ -346,18 +297,29 @@ const sections = [
           </div>
         </section>
 
-        <section class="tile w3" id="blog">
-          <div class="section-head">
-            <h2>blog</h2>
-            <span class="year">latest</span>
+        <section class="tile w4" id="gear">
+          <h2>tools &amp; gear</h2>
+          <div class="gear-list">
+            {
+              profile.gear.map((g) => (
+                <div class="gear-row">
+                  <span class="gear-name">{g.name}</span>
+                  <ul class="gear-items">
+                    {g.items.map(([label, slug, href]) => (
+                      <li>
+                        <a href={href} target="_blank" rel="noopener">
+                          <Fragment set:html={icon(slug)} />
+                          {label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
           </div>
-          <div class="project-list" id="blog-list" aria-live="polite">
-            <p class="blog-empty">loading…</p>
-          </div>
-          <a class="blog-all" href="/blog">all posts<i class="arrow-ne" aria-hidden="true"></i></a>
         </section>
 
-        <!-- ---------- photos ---------- -->
         <div class="band-head" id="life">
           <h2>photos</h2>
         </div>

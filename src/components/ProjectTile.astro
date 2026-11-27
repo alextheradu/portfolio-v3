@@ -1,0 +1,78 @@
+---
+import type projects from "../data/projects.json";
+
+interface Props {
+  p: (typeof projects)[number];
+  i: number;
+  shape: string;
+  pic: boolean;
+}
+
+const { p, i, shape, pic } = Astro.props;
+const strip = shape === "strip";
+const imgStyle = p.imagePosition && `object-position: ${p.imagePosition}`;
+---
+
+<div
+  class:list={["tile", "project-tile", shape, { text: !pic && !strip }]}
+  id={p.id === "datac" ? "datac-row" : undefined}
+  data-project={p.id}
+  role="button"
+  tabindex="0"
+  aria-haspopup="dialog"
+>
+  {
+    strip ? (
+      <>
+        <div class="strip-text">
+          <h3>
+            {p.title}
+            <span class="open-hint" aria-hidden="true">
+              <i class="arrow-ne" />
+            </span>
+          </h3>
+          <p>{p.summary}</p>
+          <div class="tags">
+            {p.tags.map((t) => (
+              <span>{t}</span>
+            ))}
+          </div>
+        </div>
+        {pic && (
+          <div class="thumb">
+            <img src={p.image} alt="" loading="lazy" style={imgStyle} />
+          </div>
+        )}
+      </>
+    ) : (
+      <>
+        {pic && <img src={p.image} alt="" loading="lazy" style={imgStyle} />}
+        {pic ? (
+          <div class="cap">
+            <h3>{p.title}</h3>
+            <div class="tags">
+              {p.tags.map((t) => (
+                <span>{t}</span>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div class="text-body">
+            <h3>
+              {p.title}
+              <span class="open-hint" aria-hidden="true">
+                <i class="arrow-ne" />
+              </span>
+            </h3>
+            <p>{p.summary}</p>
+            <div class="tags">
+              {p.tags.map((t) => (
+                <span>{t}</span>
+              ))}
+            </div>
+          </div>
+        )}
+      </>
+    )
+  }
+</div>

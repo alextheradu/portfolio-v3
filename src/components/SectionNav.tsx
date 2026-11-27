@@ -3,22 +3,15 @@ import LineSidebar from "./LineSidebar";
 
 interface Section { id: string; label: string }
 
-// scroll-spy wrapper: highlights the section nearest the top third of the
-// viewport and scrolls via Lenis (exposed on window by main.js) when clicked.
 export default function SectionNav({ sections }: { sections: Section[] }) {
   const [active, setActive] = useState<number | null>(null);
 
   useEffect(() => {
     const update = () => {
-      // normally a section counts as "current" once its top passes a line
-      // 35% down the viewport. the last sections are too short to ever get
-      // there — the page runs out of scroll first — so over the final stretch
-      // the line slides down toward the bottom edge, in step with how little
-      // scroll is left. the highlight then moves on as you scroll, instead of
-      // jumping only once the page has fully settled at the bottom.
       const vh = window.innerHeight;
       const remaining =
         document.documentElement.scrollHeight - vh - window.scrollY;
+      // move the cutoff down near the footer so the last links get a turn
       const line = vh * 0.35 + Math.max(0, vh * 0.65 - remaining);
       let idx: number | null = null;
       sections.forEach((s, i) => {

@@ -1,6 +1,6 @@
 # portfolio
 
-personal website & project showcase. built with [Astro](https://astro.build), [React](https://react.dev), [GSAP](https://gsap.com), and [Lenis](https://lenis.darkroom.engineering/).
+my site, built with Astro. there's a little React for the sidebar and text reveals.
 
 ## quick start
 
@@ -9,31 +9,26 @@ npm install
 npm run dev
 ```
 
-dev server: [`http://localhost:4321`](http://localhost:4321)
+then open [localhost:4321](http://localhost:4321)
 
-production build:
+if you wanna check the production build locally, run both of these.
+
 ```sh
 npm run build
-npm run preview:start
+npm run preview
 ```
-
-Astro handles most of the page as static html. That keeps the setup small while still
-letting me use React where I lwk need to
 
 ## Docker
 
-Docker can deploy this project using the included `Dockerfile`. It builds the static
-Astro site and serves `dist/` with Astro's Node preview server on port `3000`. If using Dokploy, 
-set the application port to `3000`.
+if you're deploying with Dokploy, set the port to `3000`. that's what the Dockerfile uses.
 
 ## changing the content
 
-how to edit site:
+don't unless you're alex
 
-1. don't unless youre alex
-2. open `src/pages/index.astro`
-3. copy an existing project row
-4. change the number, title, link, tags, and description
-5. run `npm run build` before pushing
+- projects go in `src/data/projects.json`, screenshots go in `public/projects/`
+- timeline, gear, and photos are in `src/data/profile.json`
+- goals are in `src/data/goals.json`
+- the intro and skills are in `src/pages/index.astro`
 
-that's pretty much it! thanks for checking out the repo
+run `npm run build` before you push

@@ -1,7 +1,6 @@
 import "./LineSidebar.css";
 
-// Section list inspired by React Bits' LineSidebar (https://reactbits.dev),
-// simplified to plain CSS hover/active states (no cursor-proximity effect).
+// based on the LineSidebar from React Bits (https://reactbits.dev)
 interface LineSidebarProps {
   items: string[];
   active?: number | null;

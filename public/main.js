@@ -1,6 +1,5 @@
 (function () {
-  // always reveal, whether or not the animation below actually runs —
-  // otherwise a blocked/failed CDN script leaves the page invisible
+  // if GSAP doesn't load, we still need to show the page
   var reveal = function () {
     document.documentElement.classList.remove("gsap-loading");
   };
@@ -24,7 +23,6 @@
     gsap.registerPlugin(ScrollTrigger);
   }
 
-  // ---------- smooth scroll ----------
   var lenis;
   if (typeof Lenis !== "undefined") {
     lenis = new Lenis({
@@ -48,7 +46,7 @@
     gsap.ticker.lagSmoothing(0);
   }
 
-  // keep in sync with the hidden-on-load selector list in global.css
+  // if you change this list, check .gsap-loading in global.css too
   gsap.set(
     [
       ".wordmark",
@@ -65,7 +63,6 @@
     { force3D: true }
   );
 
-  // ---------- hero + header: animate in immediately, top to bottom ----------
   var tl = gsap.timeline({
     defaults: { ease: "power1.out", duration: 0.45 },
   });
@@ -79,11 +76,8 @@
 
   reveal();
 
-  // no ScrollTrigger available (CDN blocked/failed) — everything below
-  // the hero just stays visible, no scroll animation. still fine.
   if (!hasScrollTrigger) return;
 
-  // ---------- everything below the hero: reveal as it scrolls into view ----------
   var revealOnEnter = function (selector, vars) {
     gsap.from(
       selector,
@@ -108,9 +102,8 @@
   revealOnEnter("#life", {});
   revealOnEnter("footer p", {});
 
-  // tiles: pre-hide up front (so nothing flashes before its batch enters),
-  // then cascade each batch of tiles in together as they cross the trigger
   var revealRows = function (selector) {
+    // hide these early or they'll flash before their turn
     gsap.set(selector, { opacity: 0, y: 14 });
     ScrollTrigger.batch(selector, {
       start: "top bottom",

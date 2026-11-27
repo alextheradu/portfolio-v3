@@ -42,6 +42,20 @@
     "image": "/projects/tagless.png"
   },
   {
+    "id": "hackclubrsvp",
+    "title": "hack club rsvp",
+    "tags": ["rsvp", "hackclub", "next.js"],
+    "summary": "one rsvp app to rule them all! hackclub.rsvp supports (as of now) both online ysws events and in-person meetups (like stardance expeditions). i'm working on being able to add custom domains through cloudflare and some other cool stuff 👀.",
+    "highlights": ["built at HackMIT Blueprint 2026"],
+    "links": [
+      {
+        "label": "view on github",
+        "href": "https://github.com/eesazahed/mappetite-ai"
+      }
+    ],
+    "image": "/projects/rsvp.png"
+  },
+  {
     "id": "cont.d",
     "title": "cont.d",
     "tags": ["hack club", "javascript", "html"],
@@ -98,29 +112,16 @@
     "image": "/projects/scouting.png"
   },
   {
-    "id": "mappetite",
-    "title": "Mappetite",
-    "tags": ["ai", "hackathon", "travel"],
-    "summary": "ai travel meal planning app built at HackMIT Blueprint 2026! (the deployment is no longer functional)",
-    "highlights": ["built at HackMIT Blueprint 2026"],
-    "links": [
-      {
-        "label": "view on github",
-        "href": "https://github.com/eesazahed/mappetite-ai"
-      }
-    ],
-    "image": "/projects/mappetite.png"
-  },
-  {
     "id": "infra",
     "title": "Home server",
     "tags": ["dokploy", "traefik", "docker"],
-    "summary": "my home server that runs dokploy with traefik. it hosts my robotics team's scouting app and all my projects. all on hardware i put together and manage myself.",
+    "summary": "my home server runs dokploy, with traefik handling routing and certs in front of docker containers. it hosts my team's scouting app and a handful of side projects, on hardware and a network i manage myself.",
     "highlights": [
       "dokploy for deploys, traefik for routing and certs",
       "hosts the scouting app and all my other projects"
     ],
     "links": [],
-    "image": "/projects/infra.png"
+    "image": "/projects/server.png",
+    "imagePosition": "center 55%"
   }
 ]

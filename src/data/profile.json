@@ -183,15 +183,7 @@
       "src": "/photos/hackclub.jpg"
     }
   ],
-  "homeserver": "my home server runs dokploy, with traefik handling routing and certs in front of docker containers. it hosts my team's scouting app and a handful of side projects, on hardware and a network i manage myself.",
   "hackclub": [
-    {
-      "name": "phhs hack club",
-      "role": "president",
-      "text": "i founded and run my school's hack club chapter.",
-      "href": "https://phhshack.club",
-      "label": "phhshack.club"
-    },
     {
       "name": "cont.d",
       "role": "ysws",
@@ -205,6 +197,13 @@
       "text": "build a website without using a single html tag, ship it, and we mail you a luggage tag.",
       "href": "https://tagless.hackclub.com",
       "label": "tagless.hackclub.com"
+    },
+    {
+      "name": "phhs hack club",
+      "role": "president",
+      "text": "i reformed run my school's hack club chapter.",
+      "href": "https://hills.pascack.org/ph-life/clubs#:~:text=Coding%20Club",
+      "label": "hills.pascack.org"
     }
   ]
 }

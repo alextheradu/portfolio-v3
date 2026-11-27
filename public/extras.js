@@ -1,6 +1,4 @@
-// interactive extras: progress bar,
-// goal count-up, and the project dialog. everything is
-// independent of gsap/lenis so a blocked CDN can't break it.
+// the dialog still needs to work if the animation CDN flakes out
 (function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -8,7 +6,6 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var lenis = function () { return window.__lenis; };
 
-  // ---------- scroll progress ----------
   var bar = $(".progress");
   var onScroll = function () {
     var max = document.documentElement.scrollHeight - window.innerHeight;
@@ -17,7 +14,6 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // ---------- goals: bars fill + numbers count up when scrolled to ----------
   var goalRows = $$(".goal-row");
   if (goalRows.length && "IntersectionObserver" in window && !reduced) {
     goalRows.forEach(function (row) {
@@ -45,13 +41,12 @@
     goalRows.forEach(function (r) { io.observe(r); });
   }
 
-  // ---------- project dialog ----------
   var dlg = $("#project-dialog");
   var body = $(".pd-body", dlg);
   var projects = JSON.parse($("#projects-data").textContent);
   var lastFocus = null;
 
-  // warm the cache so a project's image is already there when it opens
+  // grab screenshots early so they're ready when you open a project
   projects.forEach(function (p) { if (p.image) new Image().src = p.image; });
 
   var el = function (tag, cls, text) {
@@ -64,7 +59,8 @@
   function fill(p, index) {
     body.textContent = "";
     var media = el("div", "pd-media");
-    var idx = el("span", "pd-index", String(index + 1).padStart(2, "0"));
+    // no screenshot: show the name big instead
+    var idx = el("span", "pd-index", p.title.toLowerCase());
     if (p.image) {
       var img = el("img");
       img.decoding = "sync";
@@ -146,7 +142,6 @@
   });
 })();
 
-// ---------- blog: latest posts from the rss feed, fetched on load ----------
 (function () {
   var list = document.getElementById("blog-list");
   if (!list || !window.fetch || !window.DOMParser) return;
@@ -173,16 +168,13 @@
       var items = Array.prototype.slice.call(doc.getElementsByTagName("item"), 0, 3);
       if (!items.length) return empty("coming soon™");
       list.innerHTML = "";
-      items.forEach(function (it, i) {
+      items.forEach(function (it) {
         var a = document.createElement("a");
         a.className = "project-row blog-row";
         a.href = text(it, "link");
 
         var head = document.createElement("div");
         head.className = "project-head";
-        var idx = document.createElement("span");
-        idx.className = "index";
-        idx.textContent = String(i + 1).padStart(2, "0");
         var h3 = document.createElement("h3");
         h3.textContent = text(it, "title") || "untitled";
         var hint = document.createElement("span");
@@ -199,7 +191,6 @@
             .toLowerCase();
           tags.appendChild(s);
         }
-        head.appendChild(idx);
         head.appendChild(h3);
         head.appendChild(hint);
         head.appendChild(tags);

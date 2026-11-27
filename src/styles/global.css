@@ -87,8 +87,6 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* ---------- highlights ---------- */
-
 .hl {
   position: relative;
   display: inline;
@@ -112,8 +110,6 @@ a:focus-visible {
   z-index: 1;
   font-weight: inherit;
 }
-
-/* ---------- header ---------- */
 
 header {
   display: flex;
@@ -147,8 +143,6 @@ nav.social .sep {
   color: #494949;
   margin: 0 6px;
 }
-
-/* ---------- hero ---------- */
 
 .hero {
   margin-bottom: 45px;
@@ -196,8 +190,6 @@ h1 {
   padding: 5px 10px;
 }
 
-/* ---------- section headings ---------- */
-
 h2 {
   font-size: 0.95rem;
   font-weight: 600;
@@ -215,40 +207,52 @@ section {
   color: #bbbbbb;
 }
 
-/* ---------- expertise: spec list ---------- */
+/* 2x2 with a hairline cross between the cells, no outer box.
+   rows stretch so the tile never ends in an empty strip */
+#expertise {
+  display: flex;
+  flex-direction: column;
+}
 
-.expertise-list {
+.expertise-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   border-top: 1px solid #1f1f1f;
 }
 
-.expertise-row {
-  display: grid;
-  grid-template-columns: 44px 190px 1fr;
-  gap: 4px 24px;
-  align-items: baseline;
-  padding: 18px 0;
+.expertise-cell {
+  padding: 16px 20px 16px 0;
+}
+
+.expertise-cell:nth-child(even) {
+  padding: 16px 0 16px 20px;
+  border-left: 1px solid #1f1f1f;
+}
+
+.expertise-cell:nth-child(-n + 2) {
   border-bottom: 1px solid #1f1f1f;
 }
 
-.expertise-row .num {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.8rem;
-  color: #3f3f3f;
+.expertise-cell:nth-last-child(-n + 2) {
+  padding-bottom: 0;
 }
 
-.expertise-row h3 {
+.expertise-cell h3 {
   font-size: 1rem;
   font-weight: 600;
   color: #f1f1f1;
+  margin-bottom: 6px;
 }
 
-.expertise-row p {
+.expertise-cell p {
   color: #919191;
-  font-size: 0.92rem;
-  grid-column: 3;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
-/* ---------- projects: log ---------- */
+/* project rows */
 
 .project-list {
   display: flex;
@@ -272,13 +276,6 @@ section {
   margin-bottom: 8px;
 }
 
-.project-head .index {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.8rem;
-  color: #3f3f3f;
-  margin-right: 4px;
-}
-
 .project-head h3 {
   font-size: 1.08rem;
   font-weight: 600;
@@ -299,18 +296,16 @@ section {
   color: #727272;
 }
 
-.project-head .tags span + span::before,
-.pd-main .tags span + span::before {
-  content: "·";
-  margin-right: 6px;
-  color: #3f3f3f;
+/* tags read as a plain comma list */
+.project-head .tags span:not(:last-child)::after,
+.pd-main .tags span:not(:last-child)::after,
+.project-tile .tags span:not(:last-child)::after {
+  content: ",";
 }
 
 .project-row p {
   color: #bbbbbb;
 }
-
-/* ---------- section heading + accessory (e.g. year) ---------- */
 
 .section-head {
   display: flex;
@@ -325,7 +320,7 @@ section {
   color: #3f3f3f;
 }
 
-/* ---------- goals: progress list ---------- */
+/* goal progress */
 
 .goal-list {
   display: flex;
@@ -381,23 +376,16 @@ section {
   color: #727272;
 }
 
-/* ---------- ScrollReveal words ---------- */
-
 .word {
   display: inline-block;
 }
 
-/* ---------- footer ---------- */
-
 footer {
   margin-top: 20px;
   padding-top: 24px;
-  /* border-top: 1px solid #1f1f1f; */
   color: #727272;
   font-size: 0.9rem;
 }
-
-/* ---------- progress + cursor glow ---------- */
 
 .progress {
   position: fixed;
@@ -418,8 +406,6 @@ footer {
   z-index: 1;
 }
 
-/* ---------- rail: section nav (left) ---------- */
-
 .rail {
   display: none;
 }
@@ -435,8 +421,6 @@ footer {
   }
 }
 
-/* ---------- hero extras ---------- */
-
 .cycle {
   display: inline-block;
   transition:
@@ -448,8 +432,6 @@ footer {
   opacity: 0;
   transform: translateY(6px);
 }
-
-/* ---------- about: now + timeline ---------- */
 
 .timeline {
   list-style: none;
@@ -486,27 +468,18 @@ footer {
   font-size: 0.82rem;
 }
 
-/* ---------- hover polish: spotlight rows ---------- */
-
 .spot {
   position: relative;
 }
 
-.expertise-row h3,
-.expertise-row .num,
-.project-head h3,
-.project-head .index {
+.expertise-cell h3,
+.project-head h3 {
   transition:
     transform 0.25s ease,
     color 0.25s ease;
 }
 
-.expertise-row:hover .num,
-.project-row:hover .index {
-  color: #f1f1f1;
-}
-
-.expertise-row:hover h3,
+.expertise-cell:hover h3,
 .project-row:hover h3 {
   transform: translateX(4px);
 }
@@ -548,7 +521,7 @@ footer {
   color: #bbbbbb;
 }
 
-/* ---------- project dialog ---------- */
+/* project dialog */
 
 dialog {
   padding: 0;
@@ -620,10 +593,12 @@ dialog.closing::backdrop {
 }
 
 .pd-index {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 4rem;
+  padding: 0 24px;
+  font-size: clamp(2rem, 6vw, 3.2rem);
   font-weight: 700;
-  color: #232323;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: #262626;
 }
 
 .pd-main {
@@ -712,8 +687,6 @@ dialog.closing::backdrop {
   flex-wrap: wrap;
 }
 
-/* ---------- hack club ---------- */
-
 .lead {
   color: #bbbbbb;
   margin-bottom: 22px;
@@ -764,8 +737,6 @@ dialog.closing::backdrop {
   outline: 1px solid #e2a640;
   outline-offset: 2px;
 }
-
-/* ---------- gear ---------- */
 
 .gear-list {
   border-top: 1px solid #1f1f1f;
@@ -821,13 +792,6 @@ dialog.closing::backdrop {
   opacity: 1;
 }
 
-.homeserver {
-  color: #919191;
-  font-size: 0.92rem;
-  margin-top: 18px;
-}
-
-/* ---------- life: photo grid ---------- */
 
 .life-grid {
   display: grid;
@@ -886,20 +850,9 @@ dialog.closing::backdrop {
   margin-bottom: 60px;
 }
 
-/* ---------- responsive ---------- */
-
 @media (max-width: 640px) {
   body {
     padding: 40px 20px 70px;
-  }
-
-  .expertise-row {
-    grid-template-columns: 32px 1fr;
-    row-gap: 6px;
-  }
-
-  .expertise-row p {
-    grid-column: 2;
   }
 
   .project-head .tags {
@@ -950,7 +903,7 @@ dialog.closing::backdrop {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l5-5M4 3.5h4.5V8'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* ---------- blog feed ---------- */
+/* blog feed */
 
 a.blog-row {
   display: block;
@@ -969,7 +922,7 @@ a.blog-row {
   font-size: 0.95rem;
 }
 
-/* ================= bento ================= */
+/* tile layout */
 
 .bento {
   display: grid;
@@ -1009,8 +962,6 @@ a.blog-row {
   margin-bottom: 4px;
 }
 
-/* ---------- now ---------- */
-
 .now ul {
   list-style: none;
 }
@@ -1044,8 +995,6 @@ a.blog-row {
   }
 }
 
-/* ---------- timeline, inside a narrow tile ---------- */
-
 .tile .timeline {
   margin-top: 0;
 }
@@ -1059,8 +1008,6 @@ a.blog-row {
 .tile .timeline li:last-child {
   padding-bottom: 0;
 }
-
-/* ---------- hack club rows, inside a tile ---------- */
 
 .tile .lead {
   margin-bottom: 16px;
@@ -1083,7 +1030,7 @@ a.blog-row {
   flex-direction: column;
 }
 
-/* ---------- project tiles ---------- */
+/* project tiles */
 
 .project-tile {
   padding: 0;
@@ -1111,7 +1058,59 @@ a.blog-row {
   grid-column: span 4;
 }
 
-/* a text tile sizes to its row, not to a picture ratio */
+/* 04-06 mirror the top block: two small tiles stacked left, a big one right.
+   own 6-col grid (same columns + gap as .bento) so html order stays 04, 05, 06 */
+.project-mirror {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.project-tile.stack {
+  grid-column: 1 / span 2;
+  aspect-ratio: 16 / 10;
+}
+
+.project-tile.flip {
+  grid-column: 3 / -1;
+  grid-row: 1 / span 2;
+}
+
+/* last project: full-width strip, text left + picture right */
+.project-tile.strip {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  min-height: 230px;
+}
+
+.project-tile.strip .strip-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 22px 20px;
+}
+
+.project-tile.strip h3 {
+  font-size: 1.25rem;
+}
+
+.project-tile.strip p {
+  max-width: 52ch;
+  color: #919191;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 6px 0 10px;
+}
+
+.project-tile.strip .thumb {
+  position: relative;
+  overflow: hidden;
+  border-left: 1px solid #1f1f1f;
+}
+
+/* text tiles need room for the summary */
 .project-tile.wide.text,
 .project-tile.text.wide {
   aspect-ratio: auto;
@@ -1141,19 +1140,6 @@ a.blog-row {
   transform: scale(1.04);
 }
 
-.project-tile .index {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 1;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.72rem;
-  color: #f1f1f1;
-  background: rgba(15, 15, 15, 0.78);
-  padding: 1px 7px;
-  border-radius: 3px;
-}
-
 .project-tile .cap {
   position: absolute;
   left: 0;
@@ -1174,7 +1160,8 @@ a.blog-row {
   color: #f1f1f1;
 }
 
-.project-tile.big h3 {
+.project-tile.big h3,
+.project-tile.flip h3 {
   font-size: 1.25rem;
 }
 
@@ -1190,26 +1177,12 @@ a.blog-row {
   color: #a0a0a0;
 }
 
-.project-tile .tags span + span::before {
-  content: "·";
-  margin-right: 6px;
-  color: #727272;
-}
 
 .project-tile.text {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   padding: 18px 20px;
-}
-
-.project-tile.text .index {
-  position: static;
-  align-self: flex-start;
-  margin-bottom: auto;
-  padding: 0;
-  background: none;
-  color: #3f3f3f;
 }
 
 .project-tile.text p {
@@ -1219,23 +1192,6 @@ a.blog-row {
   margin: 6px 0 10px;
 }
 
-.project-tile.text:hover .index {
-  color: #f1f1f1;
-}
-
-/* ---------- skills + gear, inside half-width tiles ---------- */
-
-.tile .expertise-row {
-  grid-template-columns: 30px 1fr;
-  gap: 2px 12px;
-  padding: 13px 0;
-}
-
-.tile .expertise-row p {
-  grid-column: 2;
-}
-
-.tile .expertise-row:last-child,
 .tile .gear-row:last-child {
   border-bottom: 0;
 }
@@ -1250,14 +1206,6 @@ a.blog-row {
   gap: 6px 18px;
 }
 
-.tile .homeserver {
-  margin-top: 12px;
-  padding-top: 14px;
-  border-top: 1px solid #1f1f1f;
-  font-size: 0.86rem;
-}
-
-/* ---------- goals + blog, inside tiles ---------- */
 
 .tile .goal-row {
   padding: 14px 0;
@@ -1289,11 +1237,19 @@ a.blog-row {
   color: #919191;
 }
 
-.tile .blog-all {
-  margin-top: 14px;
+#blog {
+  display: flex;
+  flex-direction: column;
 }
 
-/* ---------- photos, as the last band of the grid ---------- */
+#blog .project-list {
+  flex: 1;
+}
+
+.tile .blog-all {
+  align-self: flex-start;
+  margin-top: 14px;
+}
 
 .bento .life-grid {
   grid-column: 1 / -1;
@@ -1312,7 +1268,7 @@ a.blog-row {
   transform: translateY(-4px) rotate(-0.6deg);
 }
 
-/* ---------- bento: smaller screens ---------- */
+/* tiles on smaller screens */
 
 @media (max-width: 860px) {
   .w2,
@@ -1336,13 +1292,37 @@ a.blog-row {
   .project-tile.wide {
     grid-column: 1 / -1;
   }
+
+  /* 04 + 05 side by side, 06 full width under them */
+  .project-tile.stack {
+    grid-column: span 3;
+  }
+
+  .project-tile.flip {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    aspect-ratio: 16 / 10;
+  }
 }
 
 @media (max-width: 520px) {
-  /* small tiles stay two-up on phones; drop their tags so titles fit */
+  /* hide tags on the small tiles so the titles fit */
   .project-tile.sm .tags,
-  .project-tile.half .tags {
+  .project-tile.half .tags,
+  .project-tile.stack .tags {
     display: none;
+  }
+
+  /* strip stacks: picture on top, text under */
+  .project-tile.strip {
+    grid-template-columns: 1fr;
+  }
+
+  .project-tile.strip .thumb {
+    order: -1;
+    aspect-ratio: 16 / 9;
+    border-left: 0;
+    border-bottom: 1px solid #1f1f1f;
   }
 
   .project-tile .cap {
@@ -1360,6 +1340,22 @@ a.blog-row {
   .tile .hc-row {
     grid-template-columns: 1fr;
   }
+
+  .expertise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .expertise-cell,
+  .expertise-cell:nth-child(even) {
+    padding: 14px 0;
+    border-left: 0;
+    border-bottom: 1px solid #1f1f1f;
+  }
+
+  .expertise-cell:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1368,7 +1364,6 @@ a.blog-row {
   }
 }
 
-/* #life used to be the photos section itself; now it's only the band label */
 .band-head#life {
   margin-bottom: 0;
 }
