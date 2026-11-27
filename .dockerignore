@@ -5,3 +5,7 @@ dist
 .gitignore
 *.log
 .env*
+.superpowers
+.vscode
+README.md
+REWRITE.md
