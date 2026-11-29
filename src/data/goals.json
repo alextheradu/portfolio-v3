@@ -6,15 +6,10 @@
     "unit": "hours"
   },
   {
-    "label": "grow Quizzr users",
-    "target": 250,
-    "unit": "users",
-    "source": "quizzr-users",
-    "fallback": 211
-  },
-  {
     "label": "attend hackathons",
-    "current": 1,
-    "target": 2
+    "current": 2,
+    "target": 2,
+    "detailsTitle": "been to this year",
+    "details": ["mit blueprint", "haven nyc"]
   }
 ]

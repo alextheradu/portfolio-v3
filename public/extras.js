@@ -14,10 +14,29 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // canvas-confetti (loaded from the CDN in index.astro), fired from the end of the finished bar
+  function confetti(row) {
+    var barEl = $(".goal-bar", row);
+    if (!barEl || typeof window.confetti !== "function") return;
+    var r = barEl.getBoundingClientRect();
+    window.confetti({
+      particleCount: 70,
+      spread: 65,
+      startVelocity: 28,
+      angle: 110,
+      scalar: 0.75,
+      ticks: 140,
+      origin: { x: r.right / window.innerWidth, y: r.top / window.innerHeight },
+      colors: ["#30d158", "#ffffff", "#ffd60a", "#64d2ff", "#ff6482"],
+      disableForReducedMotion: true
+    });
+  }
+
   var goalRows = $$(".goal-row");
   if (goalRows.length && "IntersectionObserver" in window && !reduced) {
     goalRows.forEach(function (row) {
       $(".goal-bar-fill", row).style.width = "0%";
+      row.classList.add("pre");
     });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -36,6 +55,14 @@
           num.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
           if (p < 1) requestAnimationFrame(tick);
         })(t0);
+        var row = en.target;
+        setTimeout(function () {
+          row.classList.remove("pre");
+          if (row.classList.contains("done")) {
+            row.classList.add("celebrate");
+            confetti(row);
+          }
+        }, 1000);
       });
     }, { threshold: 0.4 });
     goalRows.forEach(function (r) { io.observe(r); });

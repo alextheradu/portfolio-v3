@@ -376,6 +376,151 @@ section {
   color: #727272;
 }
 
+/* finished goal: static look first, the animation only plays once js adds .celebrate */
+
+.goal-check {
+  width: 13px;
+  height: 13px;
+  margin-right: 5px;
+  vertical-align: -2px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.goal-check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.goal-row.done .count,
+.goal-row.done .goal-caption {
+  color: var(--accent);
+  transition: color 0.3s ease;
+}
+
+.goal-row.done .goal-bar-fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.goal-row.done .goal-bar-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.75) 50%, transparent 70%);
+  transform: translateX(-100%);
+}
+
+/* waiting for the bar to fill */
+.goal-row.done.pre .count,
+.goal-row.done.pre .goal-caption {
+  color: #727272;
+}
+
+.goal-row.done.pre .goal-check path {
+  stroke-dashoffset: 1;
+}
+
+.goal-row.done.celebrate .goal-bar-fill::after {
+  animation: goalSheen 0.7s ease-out;
+}
+
+.goal-row.done.celebrate .goal-check path {
+  animation: goalCheck 0.35s 0.15s ease-out backwards;
+}
+
+.goal-row.done.celebrate .count {
+  display: inline-block;
+  animation: goalPop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes goalSheen {
+  to { transform: translateX(100%); }
+}
+
+.goal-row.done {
+  position: relative;
+}
+
+@keyframes goalCheck {
+  from { stroke-dashoffset: 1; }
+}
+
+@keyframes goalPop {
+  40% { transform: scale(1.12); }
+}
+
+/* hover / focus / tap a goal for the list behind it */
+
+.goal-row.has-more {
+  position: relative;
+  outline: none;
+}
+
+.goal-row.has-more h3 {
+  text-decoration: underline dotted #4a4a4a;
+  text-underline-offset: 4px;
+  cursor: default;
+}
+
+.goal-row.has-more:focus-visible h3 {
+  text-decoration-color: var(--accent);
+}
+
+.goal-more {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 8px);
+  z-index: 5;
+  min-width: 180px;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  background: #1b1b1b;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  font-size: 0.85rem;
+  color: #d6d6d6;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s 0.16s;
+  pointer-events: none;
+}
+
+.goal-row.has-more:hover .goal-more,
+.goal-row.has-more:focus .goal-more {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.goal-more-title {
+  display: block;
+  margin-bottom: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  color: #727272;
+}
+
+.goal-more ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goal-more {
+    transform: none;
+    transition: none;
+  }
+}
+
 .word {
   display: inline-block;
 }

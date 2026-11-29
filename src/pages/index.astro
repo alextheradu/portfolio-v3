@@ -8,6 +8,7 @@ import rawGoals from "../data/goals.json";
 import projects from "../data/projects.json";
 import profile from "../data/profile.json";
 
+/*
 async function resolveCurrent(goal: (typeof rawGoals)[number]) {
   if (goal.source === "quizzr-users") {
     try {
@@ -34,6 +35,21 @@ const goals = await Promise.all(
     };
   })
 );
+*/
+
+const goals = rawGoals.map((goal) => {
+  const current = goal.current ?? 0;
+  const percent = Math.min(100, Math.round((current / goal.target) * 100));
+  return {
+    label: goal.label,
+    current,
+    suffix: `/${goal.target}${goal.unit ? " " + goal.unit : ""}`,
+    percent,
+    done: current >= goal.target,
+    detailsTitle: goal.detailsTitle ?? "more",
+    details: goal.details ?? [],
+  };
+});
 
 const icon = (slug: string | null) => {
   if (!slug) return "";
@@ -173,7 +189,7 @@ const sections = [
         </section>
 
         <div class="tile w2 now">
-          <h2>now</h2>
+          <h2>currently</h2>
           <ul>
             {profile.currently.map((c) => <li>{c}</li>)}
           </ul>
@@ -272,8 +288,12 @@ const sections = [
           </div>
           <div class="goal-list">
             {
-              goals.map((goal) => (
-                <div class="goal-row">
+              goals.map((goal, gi) => (
+                <div
+                  class:list={["goal-row", { done: goal.done, "has-more": goal.details.length }]}
+                  tabindex={goal.details.length ? 0 : undefined}
+                  aria-describedby={goal.details.length ? `goal-more-${gi}` : undefined}
+                >
                   <div class="goal-head">
                     <h3>{goal.label}</h3>
                     <span class="count">
@@ -290,7 +310,26 @@ const sections = [
                       style={{ width: `${goal.percent}%` }}
                     />
                   </div>
-                  <p class="goal-caption">{goal.percent}% complete</p>
+                  <p class="goal-caption">
+                    {goal.done ? (
+                      <>
+                        <svg class="goal-check" viewBox="0 0 16 16" aria-hidden="true">
+                          <path d="M3 8.5l3.2 3.2L13 5" pathLength="1" />
+                        </svg>
+                        done
+                      </>
+                    ) : (
+                      `${goal.percent}% complete`
+                    )}
+                  </p>
+                  {goal.details.length > 0 && (
+                    <div class="goal-more" id={`goal-more-${gi}`} role="tooltip">
+                      <span class="goal-more-title">{goal.detailsTitle}</span>
+                      <ul>
+                        {goal.details.map((d) => <li>{d}</li>)}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               ))
             }
@@ -366,6 +405,11 @@ const sections = [
       set:html={JSON.stringify(projects)}
     />
 
+    <script
+      is:inline
+      async
+      src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"
+    ></script>
     <script is:inline src="/main.js"></script>
     <script is:inline src="/extras.js"></script>
   </body>
