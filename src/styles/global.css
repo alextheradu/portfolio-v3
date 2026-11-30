@@ -1273,7 +1273,7 @@ a.blog-row {
 
 .project-tile:hover,
 .project-tile:focus-visible {
-  border-color: var(--accent);
+  border-color: #f1f1f1;
 }
 
 .project-tile:focus-visible {
@@ -1409,7 +1409,7 @@ a.blog-row {
 }
 
 .bento .life-tile:hover {
-  border-color: var(--accent);
+  border-color: #f1f1f1;
   transform: translateY(-4px) rotate(-0.6deg);
 }
 
