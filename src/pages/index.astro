@@ -67,9 +67,16 @@ const hasImage = (p: (typeof projects)[number]) =>
   !!p.image && "/public" + p.image in screenshots;
 
 // moving projects around can change their tile sizes
-// 01 big + 02/03 stacked, then 04/05 stacked + 06 big (mirrored), then 07 as a strip
-const shapes = ["big", "sm", "sm", "stack", "stack", "flip", "strip"];
-const shapeFor = (i: number) => shapes[i] ?? "sm";
+// 01 big + 02/03 stacked, then 04/05 stacked + 06 big (mirrored).
+// anything after that pairs up as halves; an odd one left over becomes a strip,
+// so the project block always ends on a full row
+const shapes = ["big", "sm", "sm", "stack", "stack", "flip"];
+const shapeFor = (i: number) => {
+  if (shapes[i]) return shapes[i];
+  const extra = projects.length - shapes.length;
+  const lastAlone = extra % 2 === 1 && i === projects.length - 1;
+  return lastAlone ? "strip" : "half";
+};
 
 const expertise = [
   {
