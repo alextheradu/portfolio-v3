@@ -56,10 +56,28 @@
     "image": "/projects/rsvp.png"
   },
   {
+    "id": "styl.d",
+    "title": "STYL.D",
+    "tags": ["hack club", "javascript", "html"],
+    "summary": "a hack club ysws i run: a week-long design jam from hack club, December 26th to January 2nd",
+    "highlights": [
+      "week long design jam",
+      "ship a website with a cool design",
+      "get prizes based on where you rank"
+    ],
+    "links": [
+      {
+        "label": "visit styl.d",
+        "href": "https://styld.hackclub.com"
+      }
+    ],
+    "image": "/projects/styld.png"
+  },
+  {
     "id": "cont.d",
     "title": "cont.d",
     "tags": ["hack club", "javascript", "html"],
-    "summary": "a Hack Club YSWS i run: remake your old project (or someone else's), ship it, and get prizes from the shop.",
+    "summary": "a hack club ysws i run: remake your old project (or someone else's), ship it, and get prizes from the shop.",
     "highlights": [
       "remake your old project (or someone else's)",
       "ship it and get prizes from the shop"
@@ -76,7 +94,7 @@
     "id": "datac",
     "title": "DATAC pipeline",
     "tags": ["nextflow", "nf-core", "bioinformatics"],
-    "summary": "a nextflow pipeline for demultiplexing ATAC and WGS reads from the DATAC single-cell co-assay. built during my summer internship in the Shah lab at Memorial Sloan Kettering (mskcc).",
+    "summary": "a nextflow pipeline for demultiplexing atac and wgs reads from the datac single-cell co-assay. built during my summer internship in the shah lab at memorial sloan kettering (mskcc).",
     "highlights": [
       "demultiplexes ATAC and WGS reads",
       "built for the DATAC single-cell co-assay",
