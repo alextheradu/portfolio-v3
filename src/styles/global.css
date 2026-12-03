@@ -1255,6 +1255,54 @@ a.blog-row {
   border-left: 1px solid #1f1f1f;
 }
 
+/* strip with no screenshot: text takes the whole row */
+.project-tile.strip.no-pic {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* tiles that link to their own page (atcs) */
+a.project-tile {
+  display: block;
+  background-image: none;
+  color: inherit;
+}
+
+a.project-tile.strip {
+  display: grid;
+}
+
+a.project-tile:hover .open-hint,
+a.project-tile:focus-visible .open-hint {
+  color: #f1f1f1;
+  transform: translate(2px, -2px);
+}
+
+a.project-tile .open-hint {
+  display: inline-block;
+}
+
+/* atcs page */
+
+.atcs-list .project-row:last-child {
+  border-bottom: 0;
+}
+
+.atcs-list .project-row p {
+  max-width: 68ch;
+}
+
+.atcs-list .pd-links {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.atcs-list .when {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  color: #727272;
+}
+
 /* text tiles need room for the summary */
 .project-tile.wide.text,
 .project-tile.text.wide {

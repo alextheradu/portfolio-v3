@@ -27,6 +27,7 @@ if you're deploying with Dokploy, set the port to `3000`. that's what the Docker
 don't unless you're alex
 
 - projects go in `src/data/projects.json`, screenshots go in `public/projects/`
+- atcs class projects go in `src/data/atcs.json` and show up on `/atcs`. each one is `{ "title", "summary", "when"?, "tags"?, "links"? }`, newest first
 - timeline, gear, and photos are in `src/data/profile.json`
 - goals are in `src/data/goals.json`
 - the intro and skills are in `src/pages/index.astro`

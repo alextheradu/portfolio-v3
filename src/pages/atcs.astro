@@ -1,0 +1,95 @@
+---
+import "../styles/global.css";
+import rawProjects from "../data/atcs.json";
+
+// add projects in src/data/atcs.json, newest first. only title + summary are required
+interface AtcsProject {
+  title: string;
+  summary: string;
+  when?: string;
+  tags?: string[];
+  links?: { label: string; href: string }[];
+}
+
+const projects: AtcsProject[] = rawProjects;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>atcs projects — alex radu</title>
+    <meta
+      name="description"
+      content="everything alex radu is building this year in advanced topics in computer science."
+    />
+  </head>
+  <body>
+    <header>
+      <a class="wordmark" href="/">// portfolio :O</a>
+      <nav class="social">
+        <a href="/#projects">all projects</a>
+        <span class="sep">/</span>
+        <a href="/blog">blog</a>
+        <span class="sep">/</span>
+        <a href="https://github.com/alextheradu" target="_blank" rel="noopener">
+          github
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>ATCS projects</h1>
+        <p class="role">advanced topics in computer science</p>
+        <p>
+          everything i'm building in class this year. there's too many to put
+          on the main page, so they all go here.
+        </p>
+      </section>
+
+      <section class="tile atcs-list">
+        <div class="section-head">
+          <h2>projects</h2>
+          <span class="year">{projects.length}</span>
+        </div>
+        <div class="project-list">
+          {projects.length === 0 && (
+            <p class="blog-empty">nothing here yet, check back soon.</p>
+          )}
+          {projects.map((p) => (
+            <article class="project-row">
+              <div class="project-head">
+                <h3>{p.title}</h3>
+                {p.when && <span class="when">{p.when}</span>}
+                {p.tags && p.tags.length > 0 && (
+                  <div class="tags">
+                    {p.tags.map((t) => (
+                      <span>{t}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <p>{p.summary}</p>
+              {p.links && p.links.length > 0 && (
+                <div class="pd-links">
+                  {p.links.map((l) => (
+                    <a href={l.href} target="_blank" rel="noopener">
+                      {l.label}
+                      <i class="arrow-ne" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><a href="/">back to the main page</a></p>
+    </footer>
+  </body>
+</html>

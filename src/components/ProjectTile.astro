@@ -11,15 +11,28 @@ interface Props {
 const { p, i, shape, pic } = Astro.props;
 const strip = shape === "strip";
 const imgStyle = p.imagePosition && `object-position: ${p.imagePosition}`;
+
+// a project with an href is a plain link to its own page, not a dialog
+const Tag = p.href ? "a" : "div";
+const attrs = p.href
+  ? { href: p.href }
+  : {
+      "data-project": p.id,
+      role: "button",
+      tabindex: "0",
+      "aria-haspopup": "dialog",
+    };
 ---
 
-<div
-  class:list={["tile", "project-tile", shape, { text: !pic && !strip }]}
+<Tag
+  class:list={[
+    "tile",
+    "project-tile",
+    shape,
+    { text: !pic && !strip, "no-pic": !pic && strip },
+  ]}
   id={p.id === "datac" ? "datac-row" : undefined}
-  data-project={p.id}
-  role="button"
-  tabindex="0"
-  aria-haspopup="dialog"
+  {...attrs}
 >
   {
     strip ? (
@@ -75,4 +88,4 @@ const imgStyle = p.imagePosition && `object-position: ${p.imagePosition}`;
       </>
     )
   }
-</div>
+</Tag>

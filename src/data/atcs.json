@@ -1,0 +1,18 @@
+[
+  {
+    "title": "pascack planner",
+    "summary": "planner for the 4-year plan for class throughout high school of students in pvrhsd",
+    "when": "nov 2026",
+    "tags": ["nextjs", "atcs", "docker"],
+    "links": [
+      {
+        "label": "view on github",
+        "href": "https://github.com/alextheradu/atcs-project-2027"
+      },
+      {
+        "label": "view the website (only pvrhsd login)",
+        "href": "https://pascack-planner.alexradu.app/"
+      }
+    ]
+  }
+]

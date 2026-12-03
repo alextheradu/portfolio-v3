@@ -141,5 +141,14 @@
     "links": [],
     "image": "/projects/server.png",
     "imagePosition": "center 55%"
+  },
+  {
+    "id": "atcs",
+    "title": "ATCS projects",
+    "tags": ["school", "advanced topics cs"],
+    "summary": "everything i'm building this year in advanced topics in computer science. there's too many to put here, so they get their own page.",
+    "highlights": [],
+    "links": [],
+    "href": "/atcs"
   }
 ]
