@@ -13,6 +13,7 @@
         "label": "view the website (only pvrhsd login)",
         "href": "https://pascack-planner.alexradu.app/"
       }
-    ]
+    ],
+    "image": "/projects/planner.png"
   }
 ]
