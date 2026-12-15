@@ -4,6 +4,11 @@
     "summary": "planner for the 4-year plan for class throughout high school of students in pvrhsd",
     "when": "nov 2026",
     "tags": ["nextjs", "atcs", "docker"],
+    "role": "course management, pathways, onboarding, appeals and import requests, admin tools, placement tests, plus the docker deploy and security work",
+    "team": [
+      { "name": "vihaan", "href": "https://vihaan4127-cyber.github.io/Personal_Websites/"},
+      { "name": "ryan", "href": "https://github.com/rhughes27-bot" }
+    ],
     "links": [
       {
         "label": "view on github",

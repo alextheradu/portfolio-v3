@@ -46,7 +46,6 @@
     "title": "hack club rsvp",
     "tags": ["rsvp", "hackclub", "next.js"],
     "summary": "one rsvp app to rule them all! hackclub.rsvp supports (as of now) both online ysws events and in-person meetups (like stardance expeditions). i'm working on being able to add custom domains through cloudflare and some other cool stuff 👀.",
-    "highlights": ["built at HackMIT Blueprint 2026"],
     "links": [
       {
         "label": "view on github",

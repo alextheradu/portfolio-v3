@@ -1,0 +1,40 @@
+---
+// header wordmark drawn as a shell path: ~/alexradu/<page>
+// every segment but the last links back up the tree
+interface Props {
+  // segments after ~/alexradu, e.g. ["atcs"]. empty on the home page
+  path?: string[];
+  // where "alexradu" points. home page uses #top so it scrolls instead of reloading
+  homeHref?: string;
+}
+
+const { path = [], homeHref = "/" } = Astro.props;
+
+const segments = [
+  { label: "~", href: homeHref },
+  { label: "alexradu", href: homeHref },
+  ...path.map((label, i) => ({
+    label,
+    href: "/" + path.slice(0, i + 1).join("/") + "/",
+  })),
+];
+const last = segments.length - 1;
+---
+
+<nav class="wordmark path" aria-label="breadcrumb">
+  {
+    segments.map((s, i) => (
+      <>
+        {i > 0 && <span class="slash" aria-hidden="true">/</span>}
+        {i === last ? (
+          <a href={s.href} class="here" aria-current="page">
+            {s.label}
+          </a>
+        ) : (
+          <a href={s.href}>{s.label}</a>
+        )}
+      </>
+    ))
+  }
+  <span class="cursor" aria-hidden="true"></span>
+</nav>

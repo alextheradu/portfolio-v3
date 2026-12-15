@@ -1,14 +1,19 @@
 ---
+import PathCrumb from "../components/PathCrumb.astro";
 import "../styles/global.css";
 import rawProjects from "../data/atcs.json";
 
 // add projects in src/data/atcs.json, newest first. only title + summary are required
+// role = what i personally worked on. team = who i built it with ([] means solo)
 interface AtcsProject {
   title: string;
   summary: string;
   when?: string;
   tags?: string[];
+  role?: string;
+  team?: { name: string; href?: string }[];
   links?: { label: string; href: string }[];
+  image?: string;
 }
 
 const projects: AtcsProject[] = rawProjects;
@@ -27,7 +32,7 @@ const projects: AtcsProject[] = rawProjects;
   </head>
   <body>
     <header>
-      <a class="wordmark" href="/">// portfolio :O</a>
+      <PathCrumb path={["atcs"]} />
       <nav class="social">
         <a href="/#projects">all projects</a>
         <span class="sep">/</span>
@@ -72,6 +77,37 @@ const projects: AtcsProject[] = rawProjects;
                 )}
               </div>
               <p>{p.summary}</p>
+              {(p.role || p.team) && (
+                <dl class="synopsis">
+                  {p.role && (
+                    <>
+                      <dt>what i did</dt>
+                      <dd>{p.role}</dd>
+                    </>
+                  )}
+                  {p.team && (
+                    <>
+                      <dt>with</dt>
+                      <dd>
+                        {p.team.length === 0
+                          ? "solo project"
+                          : p.team.map((m, i) => (
+                              <>
+                                {i > 0 && ", "}
+                                {m.href ? (
+                                  <a href={m.href} target="_blank" rel="noopener">
+                                    {m.name}
+                                  </a>
+                                ) : (
+                                  m.name
+                                )}
+                              </>
+                            ))}
+                      </dd>
+                    </>
+                  )}
+                </dl>
+              )}
               {p.links && p.links.length > 0 && (
                 <div class="pd-links">
                   {p.links.map((l) => (
