@@ -1,4 +1,4 @@
-# alex's portfolio
+# my portfolio
 
 <img width="4224" height="2484" alt="image" src="https://github.com/user-attachments/assets/e86cccb5-2c08-4477-891f-168ff8508658" />
 
